@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "build program",
+			"command": "gcc",
+			"args": [
+				"${workspaceFolder}/main.c",
+				"${workspaceFolder}/calc.c",
+				"-g",
+				"-o",
+				"${workspaceFolder}/program"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		}
+	]
+}
