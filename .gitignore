@@ -1,0 +1,13 @@
+# Compiled binary program
+a.out
+
+# Object files
+*.o
+
+# Backup files / editor swap files
+*.swp
+*.bak
+
+# Any other temporary files
+*.exe
+*.out
