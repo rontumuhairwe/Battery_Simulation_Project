@@ -1,44 +1,36 @@
 #include <stdio.h>
 #include "battery.h"
+#include <math.h>
 
 int main() {
     BatteryCell cell;
-    initBattery(&cell, 4.2, 100.0, 25.0);  // Start at 4.2V, 100% SoC, 25°C
+    initBattery(&cell, 4.2, 100.0, 25.0);
 
     FILE *logFile = fopen("battery_log.csv", "w");
     if (!logFile) {
-        printf("Error opening log file!\n");
+        printf("Error: Unable to open log file.\n");
         return 1;
     }
 
-    // Write CSV header
-    fprintf(logFile, "Voltage(V),Current(A),SoC(%%),Temperature(C)\n");
+    // CSV header
+    fprintf(logFile, "time,voltage,current,soc,temperature\n");
 
-    float load_current = 2.0; // 2A discharge
-    float dt = 1.0;           // timestep = 1 second
-    int total_time = 3600;    // simulate 1 hour
+    float sim_time = 0.0f;
+    float dt = 1.0f; // 1 second
+    int total_steps = 3600; // 1 hour
 
-    for (int t = 0; t < total_time; t++) {
-        cell.current = load_current;
+    for (int step = 0; step <= total_steps; step++) {
+        // Update battery based on internal dynamic current
+        updateBattery(&cell, dt, sim_time);
 
-        updateBattery(&cell, load_current, dt);
-        checkSafety(&cell);
-        logBatteryState(&cell, logFile);
+        // Log battery state
+        logBatteryState(&cell, logFile, sim_time);
 
-        // Print progress to terminal every 600 seconds
-        if (t % 600 == 0) {
-            printf("Time: %ds | Voltage: %.2fV | SoC: %.1f%% | Temp: %.2f°C\n",
-                   t, cell.voltage, cell.soc, cell.temperature);
-        }
-
-        // Stop simulation if battery is fully discharged
-        if (cell.soc <= 0.0) {
-            printf("Battery depleted at %d seconds.\n", t);
-            break;
-        }
+        // Advance time
+        sim_time += dt;
     }
 
     fclose(logFile);
-    printf("Simulation complete. Results saved to battery_log.csv\n");
+    printf("Simulation complete. Data saved to battery_log.csv\n");
     return 0;
 }

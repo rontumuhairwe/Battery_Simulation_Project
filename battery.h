@@ -6,14 +6,21 @@
 typedef struct {
     float voltage;
     float current;
-    float soc;
-    float temperature;
-}BatteryCell;
+    float soc;          // State of Charge (%)
+    float temperature;  // °C
+} BatteryCell;
 
-// Function prototypes (declared here, defined in battery.c)
+// Constants
+#define MAX_VOLTAGE 4.2
+#define MIN_VOLTAGE 3.0
+#define MAX_TEMPERATURE 60.0
+#define NOMINAL_CAPACITY 5.0    // Ah
+#define INTERNAL_RESISTANCE 0.05 // Ohms
+
+// Function declarations
 void initBattery(BatteryCell *cell, float voltage, float soc, float temperature);
-void updateBattery(BatteryCell *cell, float load_current, float dt);
+void updateBattery(BatteryCell *cell, float dt, float sim_time);
 void checkSafety(BatteryCell *cell);
-void logBatteryState(BatteryCell *cell, FILE *logFile);
+void logBatteryState(BatteryCell *cell, FILE *logFile, float sim_time);
 
 #endif
