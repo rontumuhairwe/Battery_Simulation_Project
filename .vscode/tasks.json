@@ -27,7 +27,8 @@
                 "${workspaceFolder}/battery.c",
                 "-g",
                 "-o",
-                "${workspaceFolder}/bms_sim"
+                "${workspaceFolder}/bms_sim",
+                "-lm"
             ],
             "options": {
                 "cwd": "${fileDirname}"
